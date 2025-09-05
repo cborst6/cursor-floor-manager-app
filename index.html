@@ -1,16 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Territory Manager - Retail Floor Management</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accounts</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="site-title">Accounts</h1>
+      <p class="site-subtitle">Browse and manage account records</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="control-card">
+        <h2>Add Account</h2>
+        <form id="add-account-form" novalidate>
+          <div class="form-grid">
+            <label class="form-field">
+              <span>Account Name *</span>
+              <input id="account-name" name="accountName" type="text" required placeholder="Acme Corporation">
+            </label>
+            <label class="form-field">
+              <span>DBA</span>
+              <input id="dba" name="dba" type="text" placeholder="Acme Co.">
+            </label>
+            <label class="form-field">
+              <span>Primary Contact *</span>
+              <input id="primary-contact" name="primaryContact" type="text" required placeholder="Jane Doe">
+            </label>
+            <label class="form-field">
+              <span>Headquarter Location *</span>
+              <input id="hq-location" name="hqLocation" type="text" required placeholder="Austin, TX">
+            </label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn primary">Add Account</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="control-card">
+        <h2>Import Accounts from CSV</h2>
+        <div class="csv-row">
+          <input id="csv-file-input" type="file" accept=".csv,text/csv">
+          <button id="download-template-button" class="btn">Download CSV Template</button>
+        </div>
+        <p class="helper-text">Expected headers: <code>account_name,dba,primary_contact,hq_location</code></p>
+      </div>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <div class="list-header">
+        <h2>Account List</h2>
+        <div class="pill" id="account-count">0</div>
+      </div>
+      <div id="cards-container" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Sample account page demo</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="./app.js" defer></script>
+</body>
 </html>

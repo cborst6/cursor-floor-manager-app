@@ -1,3 +1,28 @@
+# Accounts Demo
+
+Simple static page to browse and manage accounts using cards. Includes add-account form and CSV upload.
+
+## Run
+
+Open `index.html` in a browser. No server required.
+
+## Features
+
+- Card list of accounts (10 sample records)
+- Add account via form with required fields
+- Import accounts via CSV (client-side parsing)
+
+## CSV Format
+
+- Required headers: `account_name,dba,primary_contact,hq_location`
+- Example row (note quoting for commas):
+
+```
+"Acme Corporation","Acme Co.","Jane Doe","Austin, TX"
+```
+
+Tip: Save your file as UTF-8 CSV. Blank rows are skipped. Rows missing required fields are ignored.
+
 # Territory Manager - Retail Floor Management Application
 
 A comprehensive web application designed for territory managers to efficiently manage retailer accounts, stores, floor slots, and conduct floor walk audits.
